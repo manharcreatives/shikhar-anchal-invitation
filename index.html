@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shikhar & Anchal · Wedding Invitation</title>
+<style>
+/* design plan: a 720x1280 stage per scene, scaled to the viewport column; cream paper scenes, warm blurred photo scenes, deep maroon finale */
+:root{--cream:#f1dec5;--line:#b8854f;--maroon:#7a1d3a;--ink:#3b2a2a;--gold:#b08d4e;--W:min(100vw,56.25svh);--s:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@font-face{font-family:'Mea';src:url(fonts/mea-culpa-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Pinyon';src:url(fonts/pinyon-script-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:400;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:400;font-style:italic;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2')}
+@font-face{font-family:'Corm';font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+@font-face{font-family:'Deva';font-weight:400;src:url(fonts/noto-serif-devanagari-devanagari-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Deva';font-weight:500;src:url(fonts/noto-serif-devanagari-devanagari-500-normal.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:#1b0a0c;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html.locked,html.locked body{overflow:hidden;height:100%}
+body{font-family:'Corm',serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#col{position:relative;width:var(--W);margin:0 auto}
+</style>
+</head>
+<body>
+
+<div id="col">
+
+<!-- ================= GATE: intro + envelope ================= -->
+<div id="gate">
+  <style>
+  #gate{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);z-index:100;background:#3a1013;overflow:hidden;transition:opacity .9s ease}
+  #gate.gone{opacity:0;pointer-events:none}
+  #intro{position:absolute;inset:0;background:radial-gradient(ellipse 62% 42% at 50% 36%,#6a2f30 0%,#552023 45%,#3a1013 100%);transition:opacity 1.1s ease}
+  #intro .stage{opacity:0;animation:fin 1.6s .25s ease forwards}
+  #intro.off{opacity:0;pointer-events:none}
+  #introMark{position:absolute;left:285px;top:495px;width:150px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+  #introNames{position:absolute;left:0;top:718px;width:720px;height:0;display:flex;justify-content:center;align-items:center;font-family:'Pinyon',cursive;color:#f6e9dc;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  #introNames span{white-space:nowrap}
+  #introNames i{font-family:'Corm';font-style:italic;font-weight:500;color:#e2a94b;margin:0 .2em}
+  @keyframes fin{to{opacity:1}}
+  #env{position:absolute;inset:0;background:#4a1519;cursor:pointer;opacity:0;transition:opacity 1.2s ease}
+  #env.show{opacity:1}
+  #env video,#env img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  #envVid{opacity:0}
+  #env.go #envVid{opacity:1}
+  #envHint{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:rgba(255,235,220,.0);font-size:calc(22px*var(--s));letter-spacing:.3em}
+  </style>
+  <div id="env">
+    <img id="envPoster" src="img/envelope.jpg" alt="">
+    <video id="envVid" src="open.mp4" playsinline muted preload="auto"></video>
+  </div>
+  <div id="intro">
+    <div class="stage">
+      <img id="introMark" src="img/monogram_dark.png" alt="">
+      <div id="introNames"><span data-w="486">Shikhar<i>&amp;</i>Anchal</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- mute button -->
+<button id="mute" aria-label="Toggle music" hidden>
+  <style>
+  #mute{position:fixed;z-index:90;top:max(12px,env(safe-area-inset-top));right:calc(50% - var(--W)/2 + 12px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(60,20,25,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .8s}
+  #mute.vis{opacity:1}
+  #mute svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #mute .x{display:none}#mute.off .x{display:block}#mute.off .w{display:none}
+  </style>
+  <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
+
+<canvas id="fx"></canvas>
+<style>
+#fx{position:fixed;top:0;bottom:0;left:50%;width:var(--W);height:100%;transform:translateX(-50%);pointer-events:none;z-index:60}
+/* ---------- shared scene system ---------- */
+.scene{position:relative;width:100%;height:100svh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;background:var(--cream)}
+.stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;margin:-640px 0 0 -360px;transform:scale(var(--s));transform-origin:50% 50%}
+.t{position:absolute;left:0;width:720px;height:0;display:flex;justify-content:center;align-items:center;text-align:center}
+.t>*{white-space:nowrap;display:block}
+.abs{position:absolute}
+.r{opacity:0;transform:translateY(16px);transition:opacity 1s ease var(--d,0s),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.on .r{opacity:1;transform:none}
+.wipe{clip-path:inset(-30% 101% -30% -6%);transition:clip-path 1.5s cubic-bezier(.35,.55,.2,1) var(--d,0s)}
+.on .wipe{clip-path:inset(-30% -6% -30% -6%)}
+.pop{opacity:0;transform:scale(.86);transition:opacity 1s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.on .pop{opacity:1;transform:none}
+.script{font-family:'Mea',cursive;color:var(--maroon);word-spacing:.08em}
+.caps{font-family:'Corm',serif;text-transform:uppercase;color:var(--gold);letter-spacing:.34em;font-weight:500}
+.it{font-style:italic}
+.fitwait [data-w],.fitwait [data-like]{visibility:hidden}
+/* cream frame */
+.frame{position:absolute;inset:0;pointer-events:none}
+.frame i{position:absolute;display:block}
+.frame .c{width:calc(160px*var(--s));background-size:100% 100%;background-repeat:no-repeat}
+.frame .tl{left:0;top:0;height:calc(205px*var(--s));background-image:url(img/corner_tl.png)}
+.frame .tr{right:0;top:0;height:calc(205px*var(--s));background-image:url(img/corner_tl.png);transform:scaleX(-1)}
+.frame .bl{left:0;bottom:0;height:calc(210px*var(--s));background-image:url(img/corner_bl.png)}
+.frame .br{right:0;bottom:0;height:calc(210px*var(--s));background-image:url(img/corner_bl.png);transform:scaleX(-1)}
+.frame .ln{background:var(--line);opacity:.85}
+.frame .vl{width:max(1.5px,calc(2px*var(--s)));top:calc(200px*var(--s));bottom:calc(205px*var(--s))}
+.frame .vl.a{left:calc(18px*var(--s))}.frame .vl.b{right:calc(18px*var(--s))}
+.frame .hl{height:max(1.5px,calc(2px*var(--s)));left:calc(160px*var(--s));right:calc(160px*var(--s))}
+.frame .hl.a{top:calc(22px*var(--s))}.frame .hl.b{bottom:calc(22px*var(--s))}
+.frame .c{opacity:0;transition:opacity 1.2s ease}.on .frame .c{opacity:1}
+.frame .ln{transform-origin:center;transform:scale(0);transition:transform 1.6s cubic-bezier(.4,.1,.2,1)}
+.on .frame .ln{transform:scale(1)}
+.diamond{position:absolute;width:11px;height:11px;background:#a67a34;transform:rotate(45deg)}
+</style>
+
+<main id="page">
+
+<!-- ============== 1 COVER ============== -->
+<section class="scene" id="s-cover" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <div class="stage">
+    <img class="abs r" style="--d:.2s;left:307px;top:280px;width:101px;height:112px" src="img/ganesha.png" alt="">
+    <div class="t r" style="--d:.5s;top:411px"><span class="mantra" data-w="198" style="font-family:'Deva';font-weight:500;color:#b3292f">॥ श्री गणेशाय नमः ॥</span></div>
+    <div class="abs" style="left:72px;top:510px;height:0;display:flex;align-items:center"><span class="script wipe" style="--d:.8s;color:#4a2b2b;white-space:nowrap" data-w="233" id="fitA">Shikhar</span></div>
+    <div class="abs" style="left:417px;top:510px;height:0;display:flex;align-items:center"><span class="script wipe" style="--d:1.9s;color:#4a2b2b;white-space:nowrap" data-like="fitA">Anchal</span></div>
+    <div class="t r" style="--d:1.5s;top:512px"><span style="font-family:'Corm';font-size:46px;color:#b8924a;font-weight:500">&amp;</span></div>
+    <div class="t caps r" style="--d:2.6s;top:607px"><span data-w="488" style="font-size:18px;letter-spacing:.3em;color:#7a2438;font-weight:500">ENGAGEMENT · TILAK · BARIKSHA</span></div>
+    <img class="abs pop" style="--d:1.2s;left:205px;top:674px;width:310px" src="img/couple.png" alt="Shikhar and Anchal">
+  </div>
+</section>
+
+<!-- ============== 2 SHLOKA ============== -->
+<section class="scene" id="s-shloka" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <div class="stage">
+    <img class="abs pop" style="left:262px;top:150px;width:168px" src="img/ganesha.png" alt="">
+    <div class="t r" style="--d:.3s;top:408px"><span data-w="198" style="font-family:'Deva';font-weight:500;color:#b3292f">॥ श्री गणेशाय नमः ॥</span></div>
+    <div class="t" style="top:490px"><span class="wipe" data-w="384" style="--d:.7s;font-family:'Deva';font-weight:400;color:#3b2a2a">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।</span></div>
+    <div class="t" style="top:532px"><span class="wipe" data-w="388" style="--d:1.3s;font-family:'Deva';font-weight:400;color:#3b2a2a">निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</span></div>
+    <div class="t r it" style="--d:1.9s;top:620px"><span data-w="404" style="color:#7a5d52;font-weight:500">O Lord Ganesha, radiant as a million suns -</span></div>
+    <div class="t r it" style="--d:2.1s;top:657px"><span data-w="442" style="color:#7a5d52;font-weight:500">keep every step we take free of obstacles, always.</span></div>
+    <i class="abs r" style="--d:2.4s;left:272px;top:728px;width:68px;height:1.5px;background:linear-gradient(90deg,transparent,#c9a46a)"></i>
+    <i class="diamond r" style="--d:2.4s;left:355px;top:723px"></i>
+    <i class="abs r" style="--d:2.4s;left:382px;top:728px;width:64px;height:1.5px;background:linear-gradient(90deg,#c9a46a,transparent)"></i>
+    <div class="t caps r" style="--d:2.7s;top:792px"><span data-w="392" style="font-size:19px">With the heavenly blessings</span></div>
+    <div class="t caps r" style="--d:2.8s;top:824px"><span data-w="413" style="font-size:19px">of our beloved grandparents</span></div>
+    <div class="t r" style="--d:3.1s;top:892px"><span data-w="408" style="font-weight:500">Late Shri Dumber Singh Raghav</span></div>
+    <div class="t r" style="--d:3.2s;top:938px"><span data-w="338" style="font-weight:500">&amp; Late Smt. Satyawati Devi</span></div>
+    <div class="t r" style="--d:3.6s;top:1030px"><span data-w="366" style="font-weight:500">Late Shri Hari Bhawan Singh</span></div>
+    <div class="t r" style="--d:3.7s;top:1077px"><span data-w="338" style="font-weight:500">&amp; Late Smt. Lilawati Singh</span></div>
+  </div>
+</section>
+
+<!-- ============== 3 INVITE ============== -->
+<section class="scene" id="s-invite" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <div class="stage">
+    <div class="t r it" style="top:188px"><span data-w="406" style="color:#8a6c5d;font-weight:500">We joyfully invite you and your family to the</span></div>
+    <div class="t r it" style="--d:.15s;top:224px"><span data-w="404" style="color:#8a6c5d;font-weight:500">Engagement, Tilak &amp; Bariksha ceremonies of</span></div>
+    <div class="t" style="top:378px"><span class="script wipe" style="--d:.7s;color:#3b2424" data-w="320" id="fitB">Shikhar Singh</span></div>
+    <i class="abs r" style="--d:1.7s;left:332px;top:503px;width:56px;height:1.5px;background:#c9a46a"></i>
+    <div class="t caps r" style="--d:1.8s;top:529px"><span data-w="326" style="font-size:19px;letter-spacing:.2em;color:#8b2a42">IRS, Assistant Commissioner</span></div>
+    <div class="t caps r" style="--d:1.9s;top:557px"><span data-w="332" style="font-size:19px;letter-spacing:.2em;color:#8b2a42">of Customs &amp; Indirect Taxes.</span></div>
+    <i class="abs r" style="--d:1.9s;left:332px;top:584px;width:56px;height:1.5px;background:#c9a46a"></i>
+    <div class="t caps r" style="--d:2.1s;top:613px"><span data-w="86" style="font-size:17px;letter-spacing:.34em">Son of</span></div>
+    <div class="t r" style="--d:2.3s;top:666px"><span data-w="444" style="font-weight:500">Mr. Shailendra Singh &amp; Mrs. Veena Singh</span></div>
+    <div class="t" style="top:762px"><span class="script wipe" style="--d:3s;color:#b8862d" data-w="63">with</span></div>
+    <div class="t" style="top:912px"><span class="script wipe" style="--d:3.5s;color:#3b2424" data-like="fitB">Anchal Rajput</span></div>
+    <div class="t caps r" style="--d:4.6s;top:1044px"><span data-w="168" style="font-size:17px;letter-spacing:.34em">Daughter of</span></div>
+    <div class="t r" style="--d:4.8s;top:1098px"><span data-w="392" style="font-weight:500">Mr. R K Singh &amp; Mrs. Neelam Singh</span></div>
+  </div>
+</section>
+
+<!-- ============== 4 SAVE THE DATE ============== -->
+<section class="scene" id="s-save" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <style>
+  #dateCard{position:absolute;left:117px;top:347px;width:486px;height:182px;border-radius:26px;background:#fffdf9;border:2px solid #ecd9b3;box-shadow:0 8px 22px rgba(120,80,40,.16);clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.3,.6,.2,1) .5s}
+  .on #dateCard{clip-path:inset(0 0 0 0)}
+  #dateCard .in{position:absolute;inset:9px;border:1.5px solid #e2cd9d;border-radius:18px}
+  #dateCard .gl{position:absolute;height:1.5px;background:#c9ad74}
+  .tc{position:absolute;left:0;width:100%;height:0;display:flex;justify-content:center;align-items:center}
+  .tc>*{white-space:nowrap;display:block}
+  .pill{position:absolute;left:216px;top:1066px;width:288px;height:36px;border:1.5px solid #c9a46a;border-radius:20px}
+  </style>
+  <div class="stage">
+    <div class="t caps r" style="top:190px"><span data-w="176" style="font-size:17px">The big day</span></div>
+    <div class="t" style="top:275px"><span class="script wipe" data-w="369" style="--d:.3s">Save the Date</span></div>
+    <div id="dateCard">
+      <div class="in"></div>
+      <div class="tc caps" style="top:32px"><span data-w="82" style="font-size:19px;letter-spacing:.3em;color:#3b2a2a">Friday</span></div>
+      <i class="gl" style="left:21px;top:75px;width:168px"></i><i class="gl" style="left:293px;top:75px;width:168px"></i>
+      <i class="gl" style="left:21px;top:115px;width:168px"></i><i class="gl" style="left:293px;top:115px;width:168px"></i>
+      <div class="abs caps" style="left:41px;top:93px;height:0;display:flex;align-items:center"><span data-w="130" style="font-size:19px;letter-spacing:.3em;color:#3b2a2a;font-weight:600">November</span></div>
+      <div class="tc" style="top:103px"><span data-w="66" style="font-family:'Corm';font-weight:600;color:#8a1f3c">20</span></div>
+      <div class="abs caps" style="left:354px;top:93px;height:0;display:flex;align-items:center"><span data-w="47" style="font-size:17px;letter-spacing:.2em;color:#3b2a2a;font-weight:600">2026</span></div>
+      <i class="gl" style="left:171px;top:154px;width:140px;opacity:.7"></i>
+      <i class="diamond" style="left:237px;top:149px;width:9px;height:9px;background:#b0873e"></i>
+    </div>
+    <img class="abs pop" style="--d:1.4s;left:256px;top:551px;width:208px" src="img/monogram.png" alt="S &amp; A">
+    <div class="t caps r" style="--d:1.9s;top:785px"><span style="font-size:17.4463px;letter-spacing:.42em">Ahmedabad</span></div>
+    <i class="abs r" style="--d:2.1s;left:148px;top:850px;width:52px;height:1.5px;background:#c9a46a"></i>
+    <i class="abs r" style="--d:2.1s;left:522px;top:850px;width:48px;height:1.5px;background:#c9a46a"></i>
+    <div class="t" style="top:850px"><span class="script wipe" data-w="290" style="--d:2.1s">Shikhar &amp; Anchal</span></div>
+    <div class="t r it" style="--d:2.7s;top:966px"><span data-w="240" style="color:#8a6c5d;font-weight:500">Two families, one evening,</span></div>
+    <div class="t r it" style="--d:2.8s;top:1002px"><span data-w="190" style="color:#8a6c5d;font-weight:500">a lifetime of blessings</span></div>
+    <div class="pill r" style="--d:3.1s"></div>
+    <div class="t r" style="--d:3.1s;top:1084px"><span style="font-size:19.3089px;color:#5a4540;font-weight:500">From 7:00 PM · Ahmedabad</span></div>
+  </div>
+</section>
+
+<!-- ============== 5 VENUE ============== -->
+<section class="scene" id="s-venue" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <style>
+  #vPhoto{position:absolute;left:100px;top:400px;width:520px;height:496px;border-radius:40px;background:#fffdf8;padding:10px;box-shadow:0 10px 26px rgba(120,70,30,.2)}
+  #vPhoto img{width:100%;height:100%;object-fit:cover;border-radius:30px;display:block}
+  #vCard{position:absolute;left:83px;top:893px;width:554px;height:224px;border-radius:38px;background:rgba(255,252,247,.96);box-shadow:0 8px 22px rgba(120,70,30,.15)}
+  .btn{position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+  #dirBtn{left:185px;top:1025px;width:350px;height:62px;border-radius:31px;background:#6e1a2c;color:#fff;gap:12px;box-shadow:0 6px 14px rgba(110,26,44,.3)}
+  #dirBtn span{font-weight:600;letter-spacing:.2em;font-size:24px;text-transform:uppercase}
+  #dirBtn svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <div class="stage">
+    <div class="t caps r" style="top:210px"><span data-w="346" style="font-size:20px;letter-spacing:.34em">Where we celebrate</span></div>
+    <div class="t" style="top:300px"><span class="script wipe" data-w="308" style="--d:.3s">The Venue</span></div>
+    <div id="vPhoto" class="pop" style="--d:.9s"><img src="img/venue.jpg" alt="Lavish Greens Party Plot, Ahmedabad"></div>
+    <div id="vCard" class="r" style="--d:1.5s"></div>
+    <div class="t r" style="--d:1.8s;top:941px"><span style="font-size:29.9291px;font-weight:600;color:#2f1f1f">Lavish Greens Party Plot</span></div>
+    <div class="t r" style="--d:1.9s;top:981px"><span style="font-size:25.9675px;font-weight:500;color:#6b4e47">Sindhu Bhavan Marg, Thaltej, Ahmedabad</span></div>
+    <a id="dirBtn" class="btn r" style="--d:2.1s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lavish+Greens+Party+Plot+Thaltej+Ahmedabad"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Get Directions</span></a>
+  </div>
+</section>
+
+<!-- ============== 6-8 CEREMONIES ============== -->
+<style>
+.cer .bgb{position:absolute;inset:-12%;background-size:cover;background-position:center;filter:blur(24px) saturate(1.3) brightness(.8);transform:scale(2.3);opacity:0;transition:opacity 1.2s ease}
+.cer.on .bgb{opacity:1}
+.cer .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(90,40,0,.12) 0%,rgba(110,15,5,.25) 55%,rgba(100,0,0,.5) 100%)}
+.cer .ph{position:absolute;left:193px;top:204px;width:334px;height:452px;border-radius:30px 30px 0 0;background:#fffaf4;padding:8px 7px 0;box-shadow:0 10px 30px rgba(60,10,0,.28);transform:translateY(40px);opacity:0;transition:opacity 1s ease .2s,transform 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.cer.on .ph{transform:none;opacity:1}
+.cer .pi{width:100%;height:100%;overflow:hidden;border-radius:23px 23px 0 0}
+.cer .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04);transition:transform 6s ease-out}
+.cer.on .ph img{transform:scale(1.12)}
+.cer .card{position:absolute;left:50px;top:650px;width:618px;height:402px;border-radius:30px;background:rgba(255,251,246,.97);box-shadow:0 12px 30px rgba(60,10,0,.25);opacity:0;transform:translateY(46px);transition:opacity 1s ease .6s,transform 1.2s cubic-bezier(.2,.8,.2,1) .6s}
+.cer.on .card{opacity:1;transform:none}
+.cer .dv{position:absolute;left:268px;width:188px;height:1.5px;background:linear-gradient(90deg,transparent,#c2a46a,transparent)}
+.cer .t .tm{font-weight:500;color:#7a1d3a}
+</style>
+
+<section class="scene cer" id="s-eng" data-theme="warm" style="background:#8a3a14">
+  <div class="bgb" style="background-image:url(img/eng.jpg)"></div><div class="shade"></div>
+  <div class="stage">
+    <div class="ph"><div class="pi"><img src="img/eng.jpg" alt="Engagement"></div></div>
+    <div class="card"></div>
+    <div class="t caps r" style="--d:1.1s;top:698px"><span data-w="194" style="font-size:20px;letter-spacing:.34em">Engagement</span></div>
+    <div class="t" style="top:752px"><span class="script wipe" data-w="464" style="--d:1.3s">A Ring, A Promise</span></div>
+    <i class="dv r" style="--d:2.2s;top:811px"></i>
+    <div class="t r" style="--d:2.3s;top:842px"><span data-w="292" style="font-weight:600;color:#33241f">Friday, 20 November 2026</span></div>
+    <div class="t r" style="--d:2.4s;top:884px"><span class="tm" data-w="134" style="font-weight:600">7:00 PM</span></div>
+    <i class="dv r" style="--d:2.5s;top:923px"></i>
+    <div class="t r it" style="--d:2.7s;top:957px"><span data-w="388" style="color:#7a6560;font-weight:500">Two rings, two families, and one promise</span></div>
+    <div class="t r it" style="--d:2.8s;top:998px"><span data-w="330" style="color:#7a6560;font-weight:500">made in front of everyone we love.</span></div>
+  </div>
+</section>
+
+<section class="scene cer" id="s-tilak" data-theme="warm" style="background:#8a3a14">
+  <div class="bgb" style="background-image:url(img/tilak.jpg)"></div><div class="shade"></div>
+  <div class="stage">
+    <div class="ph"><div class="pi"><img src="img/tilak.jpg" alt="Tilak ceremony"></div></div>
+    <div class="card"></div>
+    <div class="t caps r" style="--d:1.1s;top:698px"><span data-w="259" style="font-size:20px;letter-spacing:.34em">Tilak Ceremony</span></div>
+    <div class="t" style="top:752px"><span class="script wipe" data-w="385" style="--d:1.3s">The Sacred Tilak</span></div>
+    <i class="dv r" style="--d:2.2s;top:811px"></i>
+    <div class="t r" style="--d:2.3s;top:842px"><span data-w="292" style="font-weight:600;color:#33241f">Friday, 20 November 2026</span></div>
+    <div class="t r" style="--d:2.4s;top:884px"><span class="tm" data-w="134" style="font-weight:600">8:00 PM</span></div>
+    <i class="dv r" style="--d:2.5s;top:923px"></i>
+    <div class="t r it" style="--d:2.7s;top:957px"><span data-w="406" style="color:#7a6560;font-weight:500">Roli, rice and the blessings of elders - the</span></div>
+    <div class="t r it" style="--d:2.8s;top:998px"><span data-w="390" style="color:#7a6560;font-weight:500">auspicious tilak that welcomes the groom.</span></div>
+  </div>
+</section>
+
+<section class="scene cer" id="s-bar" data-theme="warm" style="background:#8a3a14">
+  <div class="bgb" style="background-image:url(img/bar.jpg)"></div><div class="shade"></div>
+  <div class="stage">
+    <div class="ph"><div class="pi"><img src="img/bar.jpg" alt="Bariksha ceremony"></div></div>
+    <div class="card"></div>
+    <div class="t caps r" style="--d:1.1s;top:698px"><span data-w="324" style="font-size:20px;letter-spacing:.34em">Bariksha Ceremony</span></div>
+    <div class="t" style="top:752px"><span class="script wipe" data-w="452" style="--d:1.3s">Blessings &amp; Shagun</span></div>
+    <i class="dv r" style="--d:2.2s;top:811px"></i>
+    <div class="t r" style="--d:2.3s;top:842px"><span data-w="292" style="font-weight:600;color:#33241f">Friday, 20 November 2026</span></div>
+    <div class="t r" style="--d:2.4s;top:884px"><span class="tm" data-w="134" style="font-weight:600">7:00 PM</span></div>
+    <i class="dv r" style="--d:2.5s;top:923px"></i>
+    <div class="t r it" style="--d:2.7s;top:957px"><span data-w="380" style="color:#7a6560;font-weight:500">Gifts given with love and the blessings</span></div>
+    <div class="t r it" style="--d:2.8s;top:998px"><span data-w="372" style="color:#7a6560;font-weight:500">of elders, as two families become one.</span></div>
+  </div>
+</section>
+
+<!-- ============== 8b GALLERY ============== -->
+<section class="scene" id="s-gal" data-theme="dark" style="background:#5b141d">
+  <style>
+  #s-gal .bgg{position:absolute;inset:0;background:radial-gradient(ellipse 85% 34% at 50% 4%,rgba(176,92,84,.5),transparent 70%),radial-gradient(ellipse 80% 30% at 50% 100%,rgba(24,0,6,.55),transparent 70%),linear-gradient(180deg,#6e2032 0%,#5f1826 45%,#4a1019 100%)}
+  #s-gal .fl{position:absolute;pointer-events:none;border:1.5px solid rgba(190,140,90,.8);opacity:0;transition:opacity 1.4s ease}
+  #s-gal.on .fl{opacity:1}
+  #s-gal .fl.o{left:calc(24px*var(--s));right:calc(24px*var(--s));top:calc(24px*var(--s));bottom:calc(24px*var(--s))}
+  #s-gal .fl.i{left:calc(34px*var(--s));right:calc(34px*var(--s));top:calc(34px*var(--s));bottom:calc(34px*var(--s));border-color:rgba(190,140,90,.4)}
+  #s-gal .gp{position:absolute;width:300px;height:376px;padding:7px;border:1.5px solid rgba(222,170,108,.85);border-radius:157px 157px 26px 26px;background:rgba(255,255,255,.04);box-shadow:0 18px 38px rgba(20,0,6,.45),0 0 0 1px rgba(255,220,170,.08) inset}
+  #s-gal .gi{position:relative;width:100%;height:100%;overflow:hidden;border-radius:150px 150px 19px 19px;background:#3a1013}
+  #s-gal .gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 7s ease-out;filter:saturate(1.06) contrast(1.03)}
+  #s-gal.on .gi img{transform:scale(1.1)}
+  #s-gal .gi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,225,180,.0) 55%,rgba(60,8,16,.38) 100%);pointer-events:none}
+  #s-gal .gi::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:40%;z-index:2;background:linear-gradient(100deg,transparent,rgba(255,236,200,.28),transparent);transform:skewX(-14deg);opacity:0}
+  #s-gal.on .gi::before{animation:gsw 2.2s ease-out var(--sw,1.6s) 1 both}
+  @keyframes gsw{0%{left:-60%;opacity:0}15%{opacity:1}100%{left:130%;opacity:0}}
+  #s-gal .orn{position:absolute;left:260px;width:200px;height:12px}
+  #s-gal .orn i{position:absolute;top:5px;height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(214,160,110,.85))}
+  #s-gal .orn i.a{left:0}#s-gal .orn i.b{right:0;transform:scaleX(-1)}
+  #s-gal .orn b{position:absolute;left:96px;top:1px;width:8px;height:8px;background:#e0a24a;transform:rotate(45deg)}
+  </style>
+  <div class="bgg"></div><i class="fl o"></i><i class="fl i"></i>
+  <div class="stage">
+    <div class="t caps r" style="--d:.2s;top:148px"><span data-w="390" style="font-size:19px;letter-spacing:.34em;color:#e8b873;font-weight:600">Moments we treasure</span></div>
+    <div class="t" style="top:236px"><span class="script wipe" data-w="430" style="--d:.5s;color:#f6e3d3">A Glimpse of Us</span></div>
+    <div class="orn r" style="--d:1.2s;top:298px"><i class="a"></i><b></b><i class="b"></i></div>
+    <div class="gp pop" style="--d:.7s;left:48px;top:340px"><div class="gi" style="--sw:1.7s"><img src="img/g1.jpg" alt="Shikhar and Anchal" style="object-position:50% 30%"></div></div>
+    <div class="gp pop" style="--d:1s;left:372px;top:384px"><div class="gi" style="--sw:2s"><img src="img/g2.jpg" alt="Shikhar and Anchal laughing together" style="object-position:50% 30%"></div></div>
+    <div class="gp pop" style="--d:1.3s;left:48px;top:740px"><div class="gi" style="--sw:2.3s"><img src="img/g3.jpg" alt="Shikhar and Anchal seated together" style="object-position:50% 30%"></div></div>
+    <div class="gp pop" style="--d:1.6s;left:372px;top:784px"><div class="gi" style="--sw:2.6s"><img src="img/g4.jpg" alt="Shikhar and Anchal in the garden" style="object-position:50% 25%"></div></div>
+    <div class="t caps r" style="--d:2.4s;top:1204px"><span data-w="262" style="font-size:17px;letter-spacing:.3em;color:#dcc3b5">Shikhar &amp; Anchal</span></div>
+  </div>
+</section>
+
+<!-- ============== 9 GOOD TO KNOW ============== -->
+<section class="scene" id="s-good" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <style>
+  .nc{position:absolute;left:87px;width:546px;border-radius:40px;background:rgba(255,251,246,.97);border:1.5px solid #ecd9b8;box-shadow:0 6px 18px rgba(120,80,40,.1)}
+  .ic{position:absolute;width:76px;height:76px;border-radius:50%;background:#f4ead0;display:grid;place-items:center}
+  .ic svg{width:32px;height:32px;stroke:#6e1a2c;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .nh{position:absolute;left:214px;height:0;display:flex;align-items:center}
+  .nh span{white-space:nowrap;font-weight:600;color:#6e1a2c}
+  .nb{position:absolute;left:214px;height:0;display:flex;align-items:center}
+  .nb span{white-space:nowrap;font-weight:500;color:#4b3a37}
+  </style>
+  <div class="stage">
+    <div class="t caps r" style="top:201px"><span data-w="337" style="font-size:20px;letter-spacing:.34em">A few gentle notes</span></div>
+    <div class="t" style="top:298px"><span class="script wipe" data-w="427" style="--d:.3s">Good to Know</span></div>
+    <div class="nc r" style="--d:1.2s;top:384px;height:356px"></div>
+    <div class="ic r" style="--d:1.4s;left:113px;top:414px"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+    <div class="nh r" style="--d:1.5s;top:464px"><span data-w="289">One evening, one place</span></div>
+    <div class="nb r" style="--d:1.8s;top:544px"><span data-w="364">The Engagement, the Tilak and the</span></div>
+    <div class="nb r" style="--d:1.9s;top:584px"><span data-w="382">Bariksha are all on the same evening,</span></div>
+    <div class="nb r" style="--d:2s;top:624px"><span style="font-size:26.694px">at Lavish Greens - come once and</span></div>
+    <div class="nb r" style="--d:2.1s;top:664px"><span data-w="174">stay for all three.</span></div>
+    <div class="nc r" style="--d:2.4s;top:770px;height:356px"></div>
+    <div class="ic r" style="--d:2.6s;left:115px;top:800px"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v4M15 5h4" /></svg></div>
+    <div class="nh r" style="--d:2.7s;top:851px"><span style="font-size:31.7478px">November in Ahmedabad</span></div>
+    <div class="nb r" style="--d:3s;top:929px"><span style="font-size:26.6529px">Late November evenings in Ahmedabad</span></div>
+    <div class="nb r" style="--d:3.1s;top:969px"><span data-w="386">are usually cool and pleasant - a light</span></div>
+    <div class="nb r" style="--d:3.2s;top:1009px"><span data-w="296">shawl or jacket will keep you</span></div>
+    <div class="nb r" style="--d:3.3s;top:1049px"><span data-w="132">comfortable.</span></div>
+  </div>
+</section>
+
+<!-- ============== 10 RSVP ============== -->
+<section class="scene" id="s-rsvp" data-theme="cream">
+  <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><i class="ln vl a"></i><i class="ln vl b"></i><i class="ln hl a"></i><i class="ln hl b"></i></div>
+  <style>
+  #seal{position:absolute;left:293px;top:567px;width:139px;filter:drop-shadow(0 6px 8px rgba(80,50,20,.28))}
+  #rsvpBtn{left:102px;top:737px;width:516px;height:72px;border-radius:36px;background:#6e1a2c;color:#fff;gap:16px;box-shadow:0 6px 14px rgba(110,26,44,.25)}
+  #rsvpBtn span{font-weight:600;letter-spacing:.22em;font-size:24px;text-transform:uppercase}
+  #rsvpBtn svg,.sb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .sb{top:965px;width:259px;height:62px;border-radius:31px;background:#fff;border:1.5px solid #d6b4b8;color:#6e1a2c;gap:10px;font-size:28px;font-weight:600;box-shadow:0 4px 10px rgba(120,80,60,.08)}
+  .sb svg{width:30px;height:30px}
+  </style>
+  <div class="stage">
+    <div class="t caps r" style="top:251px"><span data-w="373" style="font-size:21px;letter-spacing:.34em">Join the celebration</span></div>
+    <div class="t" style="top:345px"><span class="script wipe" data-w="236" style="--d:.3s;color:#8f1f3b">RSVP</span></div>
+    <div class="t r it" style="--d:1.3s;top:473px"><span data-w="462" style="color:#7a5d52;font-weight:500">Kindly let us know if you can join us - your</span></div>
+    <div class="t r it" style="--d:1.4s;top:519px"><span data-w="436" style="color:#7a5d52;font-weight:500">presence will make this evening complete.</span></div>
+    <img id="seal" class="pop" style="--d:1.7s" src="img/seal.png" alt="S &amp; A seal">
+    <a id="rsvpBtn" class="btn r" style="--d:2.1s" target="_blank" rel="noopener" href="https://wa.me/918400508226?text=Hello%2C%20we%20would%20love%20to%20join%20Shikhar%20%26%20Anchal%20on%2020%20November%202026."><span>Reply on the invitation</span><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    <div class="t r it" style="--d:2.5s;top:907px"><span data-w="290" style="color:#7a5d52;font-weight:500">Prefer to reply on WhatsApp?</span></div>
+    <a class="btn sb r" style="--d:2.7s;left:92px" target="_blank" rel="noopener" href="https://wa.me/918400508226"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.4A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3 3 3 5.7 6.1 6.4l1.4-1.2-2-1-1 .7c-1-.4-2-1.4-2.4-2.4l.7-1-1-2z"/></svg><span>WhatsApp</span></a>
+    <a class="btn sb r" style="--d:2.8s;left:369px" href="tel:+918400508226"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call</span></a>
+    <div class="t r" style="--d:3s;top:1060px"><span data-w="182" style="font-weight:600;color:#a07c45;letter-spacing:.08em">+91 84005 08226</span></div>
+  </div>
+</section>
+
+<!-- ============== 11 FINAL ============== -->
+<section class="scene" id="s-final" data-theme="dark" style="background:#5b141d">
+  <style>
+  #s-final .bgg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 38% at 50% 6%,rgba(160,80,80,.55),transparent 70%),radial-gradient(ellipse 70% 30% at 50% 98%,rgba(30,0,5,.45),transparent 70%),linear-gradient(180deg,#722233 0%,#661a28 40%,#5b141d 100%)}
+  #s-final .fl{position:absolute;pointer-events:none;border:1.5px solid rgba(190,140,90,.8);opacity:0;transition:opacity 1.4s ease}
+  #s-final.on .fl{opacity:1}
+  #s-final .fl.o{left:calc(24px*var(--s));right:calc(24px*var(--s));top:calc(24px*var(--s));bottom:calc(24px*var(--s))}
+  #s-final .fl.i{left:calc(34px*var(--s));right:calc(34px*var(--s));top:calc(34px*var(--s));bottom:calc(34px*var(--s));border-color:rgba(190,140,90,.4)}
+  #fCard{position:absolute;left:100px;top:388px;width:519px;height:463px;border-radius:36px;background:rgba(255,255,255,.075);border:1.5px solid rgba(214,160,110,.6)}
+  .fw{color:#fbf0e8;font-weight:500}
+  .fgold{color:#e8b873}
+  </style>
+  <div class="bgg"></div><i class="fl o"></i><i class="fl i"></i>
+  <div class="stage">
+    <img class="abs pop" style="left:309px;top:62px;width:102px" src="img/ganesha.png" alt="">
+    <div class="t r it" style="--d:.5s;top:237px"><span data-w="355" class="fw" style="color:#f3e2d8">Your gracious presence and blessings will</span></div>
+    <div class="t r it" style="--d:.65s;top:277px"><span data-w="346" class="fw" style="color:#f3e2d8">make this auspicious occasion complete.</span></div>
+    <div class="t r it" style="--d:.8s;top:317px"><span data-w="308" class="fw" style="color:#f3e2d8">We look forward to welcoming you.</span></div>
+    <div id="fCard" class="r" style="--d:1.1s"></div>
+    <div class="t caps r" style="--d:1.4s;top:422px"><span data-w="432" class="fgold" style="font-size:19px;letter-spacing:.3em;font-weight:600">Eagerly awaiting your presence</span></div>
+    <div class="t r" style="--d:1.7s;top:482px"><span data-w="183" class="fw">Krishna Pal Singh</span></div>
+    <div class="t r" style="--d:1.8s;top:521px"><span data-w="215" class="fw">Krishna Gopal Singh</span></div>
+    <div class="t r" style="--d:1.9s;top:560px"><span data-w="132" class="fw">Abhay Singh</span></div>
+    <div class="t r" style="--d:2s;top:599px"><span data-w="113" class="fw">Ajay Singh</span></div>
+    <div class="t r" style="--d:2.1s;top:638px"><span data-w="157" class="fw">Namrata Singh</span></div>
+    <div class="t r" style="--d:2.2s;top:677px"><span data-w="140" class="fw">Shivam Singh</span></div>
+    <i class="abs r" style="--d:2.4s;left:125px;top:721px;width:470px;height:1.5px;background:rgba(214,160,110,.5)"></i>
+    <div class="t r it" style="--d:2.5s;top:752px"><span data-w="165" class="fgold" style="font-weight:500">In Loving Memory of</span></div>
+    <div class="t r" style="--d:2.6s;top:787px"><span data-w="284" class="fw">Late Shri Ram Gopal Singh</span></div>
+    <div class="t caps r" style="--d:2.9s;top:886px"><span data-w="254" style="font-size:18px;letter-spacing:.3em;color:#dcc3b5">With warm regards,</span></div>
+    <div class="t r it" style="--d:3.1s;top:943px"><span data-w="509" class="fw" style="color:#f3e2d8">Mrs. Veena Singh, Mr. Shailendra Singh &amp; Family</span></div>
+    <div class="t r" style="--d:3.4s;top:1038px"><span data-w="168" style="font-family:'Deva';font-weight:500;color:#eab04c">॥ शुभमस्तु ॥</span></div>
+    <i class="abs r" style="--d:3.7s;left:290px;top:1124px;width:140px;height:1px;background:linear-gradient(90deg,transparent,rgba(214,160,110,.7),transparent)"></i>
+    <i class="diamond r" style="--d:3.7s;left:355px;top:1119px;width:8px;height:8px;background:#e0a24a"></i>
+    <div class="t r it" style="--d:3.8s;top:1151px"><span data-w="108" style="color:#cdb2a5;font-weight:500;font-size:19px">Handcrafted for</span></div>
+    <div class="t r" style="--d:3.9s;top:1177px"><span data-w="262" style="font-weight:600;letter-spacing:.16em;color:#f7ece4">SHIKHAR &amp; ANCHAL</span></div>
+  </div>
+</section>
+
+<!-- ============== 12 CLOSING ============== -->
+<section class="scene" id="s-close" data-theme="dark" style="background:#3a1013">
+  <style>
+  #s-close .bgc{position:absolute;inset:0;background:radial-gradient(ellipse 62% 42% at 50% 40%,#6a2f30 0%,#4a1a1d 50%,#2a090c 100%)}
+  #s-close .stage > *{opacity:0;transition:opacity 1.6s ease .2s}
+  #s-close.on .stage > *{opacity:1}
+  </style>
+  <div class="bgc"></div>
+  <div class="stage">
+    <img class="abs" style="left:285px;top:495px;width:150px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))" src="img/monogram_dark.png" alt="">
+    <div class="t" style="top:718px;font-family:'Pinyon',cursive;color:#f6e9dc;text-shadow:0 2px 8px rgba(0,0,0,.35)"><span data-w="486">Shikhar<i style="font-family:'Corm';font-style:italic;font-weight:500;color:#e2a94b;margin:0 .2em">&amp;</i>Anchal</span></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+var root=document.documentElement;
+root.classList.add('locked','fitwait');
+var debug=location.hash==='#debug';
+function setScale(){var w=window.innerWidth,h=window.innerHeight,W=Math.min(w,h*0.5625);root.style.setProperty('--s',W/720);root.style.setProperty('--W',W+'px');}
+setScale();window.addEventListener('resize',setScale);
+
+/* ---------- fit text to the exact widths measured from the film ---------- */
+function fit(){
+  document.querySelectorAll('[data-w]').forEach(function(el){
+    var tw=parseFloat(el.dataset.w);
+    el.style.fontSize='100px';
+    var w=el.offsetWidth||1;
+    el.style.fontSize=(100*tw/w)+'px';
+  });
+  document.querySelectorAll('[data-like]').forEach(function(el){el.style.fontSize=document.getElementById(el.dataset.like).style.fontSize});
+  root.classList.remove('fitwait');
+}
+
+/* ---------- scene visibility ---------- */
+var scenes=[].slice.call(document.querySelectorAll('.scene'));
+var theme='cream', current=null;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(root.classList.contains('locked')&&!debug)return;
+    if(e.isIntersecting&&e.intersectionRatio>=.55){
+      e.target.classList.add('on');
+      theme=e.target.dataset.theme||'cream';
+      if(current!==e.target.id){current=e.target.id; if(current==='s-save')burst();}
+    }else if(!e.isIntersecting){e.target.classList.remove('on');}
+  });
+},{threshold:[0,.55,.8]});
+scenes.forEach(function(s){io.observe(s)});
+
+/* ---------- petals, hearts, flowers + confetti on one canvas ---------- */
+var cv=document.getElementById('fx'),cx=cv.getContext('2d'),DPR=Math.min(window.devicePixelRatio||1,2),CW=0,CH=0;
+function size(){var r=cv.getBoundingClientRect();CW=r.width;CH=r.height;cv.width=CW*DPR;cv.height=CH*DPR;}
+var PAL={
+  cream:{leaf:['#e9a43c','#eab257','#e7a8a2','#dcc0a2','#c85a4c','#e8b9b4'],heart:['#8d2f46','#a23d52','#b7566a'],flower:['#e3cdb6','#efd9c8','#f0c9c4','#f1b24a']},
+  warm:{leaf:['#f0b655','#f3d2b8','#efc4bd','#f9e9d9','#e69a4a'],heart:['#f6d9d2'],flower:['#fbeee2','#f6c9bd','#f2b04e','#fff5ea']},
+  dark:{leaf:['#e9ab4a','#f0c9c0','#e8d3cc','#cf4c43','#f5e4da'],heart:['#e7b3b3'],flower:['#f7e8dc','#f3b04c','#f0c8c0']}
+};
+var P=[],N=30,t0=performance.now(),last=t0;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pick(a){return a[(Math.random()*a.length)|0]}
+function mk(initial){
+  var k=Math.random();var type=k<.62?'leaf':k<.8?'heart':'flower';
+  return {type:type,x:rnd(0,1),y:initial?rnd(-.1,1.05):rnd(-.12,-.02),s:rnd(.7,1.35),vy:rnd(.035,.085),vx:rnd(-.012,.02),ph:rnd(0,6.28),sw:rnd(.25,.8),a:rnd(0,6.28),va:rnd(-1.4,1.4),ci:Math.random(),al:rnd(.75,1)};
+}
+for(var i=0;i<N;i++)P.push(mk(true));
+function drawLeaf(c,u){c.beginPath();c.moveTo(0,-u);c.bezierCurveTo(u*.95,-u*.5,u*.8,u*.55,0,u);c.bezierCurveTo(-u*.8,u*.55,-u*.95,-u*.5,0,-u);c.fill();}
+function drawHeart(c,u){c.beginPath();c.moveTo(0,u*.9);c.bezierCurveTo(-u*1.6,-u*.2,-u*.7,-u*1.2,0,-u*.45);c.bezierCurveTo(u*.7,-u*1.2,u*1.6,-u*.2,0,u*.9);c.fill();}
+function drawFlower(c,u){for(var i=0;i<5;i++){c.save();c.rotate(i*1.2566);c.beginPath();c.ellipse(0,-u*.6,u*.42,u*.62,0,0,6.283);c.fill();c.restore();}}
+var CF=[];
+function burst(){
+  if(debug)return;
+  for(var i=0;i<150;i++){
+    var fromLeft=i%5===0;
+    CF.push({x:fromLeft?rnd(-.05,.1):rnd(0,1),y:fromLeft?rnd(.1,.3):rnd(-.08,.04),vx:rnd(-.1,.1),vy:rnd(.12,.4),g:rnd(.22,.4),a:rnd(0,6.28),va:rnd(-9,9),w:rnd(5,11),h:rnd(4,9),col:pick(['#d9b350','#e6c76a','#a3213c','#8d2f46','#fff5e6','#d9b350','#c9374f']),sp:Math.random()<.12,t:0,life:rnd(2.2,4.2),fl:rnd(0,6.28)});
+  }
+}
+function frame(now){
+  var dt=Math.min((now-last)/1000,.05);last=now;
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,CW,CH);
+  var pal=PAL[theme]||PAL.cream,k=CW/720;
+  if(!root.classList.contains('locked')&&!debug){
+    for(var i=0;i<P.length;i++){
+      var p=P[i];
+      p.y+=p.vy*dt*1.0;p.x+=(p.vx+Math.sin(now/1000*p.sw+p.ph)*.018)*dt;p.a+=p.va*dt;
+      if(p.y>1.08||p.x<-.1||p.x>1.1){P[i]=mk(false);continue;}
+      var u=(p.type==='heart'?13:p.type==='flower'?12:14)*p.s*k;
+      var col=p.type==='leaf'?pal.leaf[(p.ci*pal.leaf.length)|0]:p.type==='heart'?pal.heart[(p.ci*pal.heart.length)|0]:pal.flower[(p.ci*pal.flower.length)|0];
+      cx.save();cx.translate(p.x*CW,p.y*CH);cx.rotate(p.a);
+      if(p.type==='leaf'){cx.scale(.55,Math.max(.25,Math.abs(Math.cos(now/1000*p.sw*2+p.ph))*.5+.5)*1.0+.2);}
+      cx.globalAlpha=p.al;cx.fillStyle=col;
+      if(p.type==='leaf')drawLeaf(cx,u*.9);else if(p.type==='heart')drawHeart(cx,u*.7);else drawFlower(cx,u*.65);
+      cx.restore();
+    }
+  }
+  for(var j=CF.length-1;j>=0;j--){
+    var c=CF[j];c.t+=dt;if(c.t>c.life||c.y>1.1){CF.splice(j,1);continue;}
+    c.vy+=c.g*dt;c.vx*=.992;c.x+=c.vx*dt;c.y+=c.vy*dt*.55;c.a+=c.va*dt;
+    var al=Math.min(1,(c.life-c.t)*1.5);
+    cx.save();cx.translate(c.x*CW,c.y*CH);cx.rotate(c.a);cx.globalAlpha=al;cx.fillStyle=c.col;
+    var fl=Math.abs(Math.cos(c.fl+c.t*7));
+    if(c.sp){cx.globalAlpha=al*.7;cx.beginPath();cx.arc(0,0,2.2*k*1.4,0,6.283);cx.fill();}
+    else cx.fillRect(-c.w*k*.5,-c.h*k*.5*fl,c.w*k,c.h*k*fl+.8);
+    cx.restore();
+  }
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize',size);
+
+/* ---------- gate: intro -> envelope -> tap ---------- */
+var gate=document.getElementById('gate'),intro=document.getElementById('intro'),env=document.getElementById('env'),vid=document.getElementById('envVid'),bgm=document.getElementById('bgm'),mute=document.getElementById('mute'),opened=false;
+function openIt(){
+  if(opened)return;opened=true;
+  env.style.cursor='default';
+  try{bgm.volume=0;var pr=bgm.play();if(pr&&pr.catch)pr.catch(function(){});var v=0,iv=setInterval(function(){v=Math.min(1,v+.04);bgm.volume=v;if(v>=1)clearInterval(iv)},60);}catch(e){}
+  mute.hidden=false;requestAnimationFrame(function(){mute.classList.add('vis')});
+  env.classList.add('go');
+  var done=false;function finish(){if(done)return;done=true;root.classList.remove('locked');window.scrollTo(0,0);var cv0=document.getElementById('s-cover');cv0.classList.add('on');theme='cream';current='s-cover';gate.classList.add('gone');setTimeout(function(){gate.style.display='none'},1000);}
+  vid.addEventListener('ended',finish);
+  setTimeout(finish,5600);
+  var pp=vid.play();if(pp&&pp.catch)pp.catch(function(){setTimeout(finish,400)});
+}
+env.addEventListener('click',openIt);
+mute.addEventListener('click',function(){var off=mute.classList.toggle('off');bgm.muted=off;});
+document.addEventListener('visibilitychange',function(){if(document.hidden){bgm.pause()}else if(opened&&!mute.classList.contains('off')){var p=bgm.play();if(p&&p.catch)p.catch(function(){})}});
+
+function start(){
+  fit();size();requestAnimationFrame(frame);
+  if(debug){gate.style.display='none';root.classList.remove('locked');mute.hidden=true;
+    var st=document.createElement('style');st.textContent='*{transition:none!important;animation:none!important}.scene{scroll-snap-align:none}html{scroll-snap-type:none;scroll-behavior:auto}';document.head.appendChild(st);
+    scenes.forEach(function(s){s.classList.add('on')});return;}
+  setTimeout(function(){intro.classList.add('off');env.classList.add('show')},2900);
+}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){
+  // make sure every face is requested before measuring
+  var faces=["400 20px Corm","500 20px Corm","600 20px Corm","italic 500 20px Corm","500 20px Deva","400 20px Deva","20px Mea","20px Pinyon"];
+  return Promise.all(faces.map(function(f){return document.fonts.load(f,'ABCabc॥श्री')})).catch(function(){});
+}).then(start);
+})();
+</script>
+</body>
+</html>
